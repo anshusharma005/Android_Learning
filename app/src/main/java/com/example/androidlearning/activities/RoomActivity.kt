@@ -8,6 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.androidlearning.adapters.RoomRecyclerAdapter
+import com.example.androidlearning.application.AndroidLearningApp
 import com.example.androidlearning.base.BaseActivity
 import com.example.androidlearning.databinding.ActivityRoomBinding
 import com.example.androidlearning.repository.RoomDbRepository
@@ -15,18 +16,21 @@ import com.example.androidlearning.room_db.UserInfoEntity
 import com.example.androidlearning.view_models.RoomDbViewModel
 import com.example.androidlearning.view_models.ViewModelFactory
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class RoomActivity : BaseActivity<ActivityRoomBinding>(ActivityRoomBinding::inflate) {
     private var adapter: RoomRecyclerAdapter? = null
+
+    @Inject
+    lateinit var repository: RoomDbRepository
     private val viewModel: RoomDbViewModel by viewModels {
         ViewModelFactory {
-            RoomDbViewModel(
-                repository = RoomDbRepository(applicationContext)
-            )
+            RoomDbViewModel(repository)
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        (application as AndroidLearningApp).appComponent.inject(this)
         super.onCreate(savedInstanceState)
         setUpAdapter()
         initializeObservers()
@@ -50,15 +54,15 @@ class RoomActivity : BaseActivity<ActivityRoomBinding>(ActivityRoomBinding::infl
                 if (id.isNotEmpty()) {
                     val parsedId = id.toIntOrNull()
                     if (parsedId == null) {
-                        Toast.makeText(this@RoomActivity, "Enter a valid numeric ID", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this@RoomActivity, "Enter a valid numeric ID", Toast.LENGTH_SHORT
+                        ).show()
                         return@setOnClickListener
                     }
 
                     viewModel.updateUser(
                         userInfoEntity = UserInfoEntity(
-                            id = parsedId,
-                            userName = userName,
-                            passWord = passWord
+                            id = parsedId, userName = userName, passWord = passWord
                         )
                     )
                 } else {
