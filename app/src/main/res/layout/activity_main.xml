@@ -7,74 +7,105 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <Button
-        android:id="@+id/fragments"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Fragments"
-        app:layout_constraintBottom_toTopOf="@id/navigationGraph"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <androidx.core.widget.NestedScrollView
+        android:fillViewport="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/navigationGraph"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Navigation Graph"
-        app:layout_constraintBottom_toTopOf="@id/recyclerViewActivity"
-        app:layout_constraintEnd_toEndOf="@id/fragments"
-        app:layout_constraintStart_toStartOf="@id/fragments"
-        app:layout_constraintTop_toBottomOf="@id/fragments" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/recyclerViewActivity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Recycler View"
-        app:layout_constraintBottom_toTopOf="@id/viewPagerActivity"
-        app:layout_constraintEnd_toEndOf="@id/navigationGraph"
-        app:layout_constraintStart_toStartOf="@id/navigationGraph"
-        app:layout_constraintTop_toBottomOf="@id/navigationGraph" />
+            <Button
+                android:id="@+id/fragments"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fragments"
+                app:layout_constraintBottom_toTopOf="@id/navigationGraph"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/viewPagerActivity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="View Pager"
-        app:layout_constraintBottom_toTopOf="@id/flowsAndLiveDataActivity"
-        app:layout_constraintEnd_toEndOf="@id/recyclerViewActivity"
-        app:layout_constraintStart_toStartOf="@id/recyclerViewActivity"
-        app:layout_constraintTop_toBottomOf="@id/recyclerViewActivity" />
+            <Button
+                android:id="@+id/navigationGraph"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Navigation Graph"
+                app:layout_constraintBottom_toTopOf="@id/recyclerViewActivity"
+                app:layout_constraintEnd_toEndOf="@id/fragments"
+                app:layout_constraintStart_toStartOf="@id/fragments"
+                app:layout_constraintTop_toBottomOf="@id/fragments" />
 
-    <Button
-        android:id="@+id/flowsAndLiveDataActivity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Flow and Live Data"
-        app:layout_constraintBottom_toTopOf="@id/sqliteActivity"
-        app:layout_constraintEnd_toEndOf="@id/viewPagerActivity"
-        app:layout_constraintStart_toStartOf="@id/viewPagerActivity"
-        app:layout_constraintTop_toBottomOf="@id/viewPagerActivity" />
+            <Button
+                android:id="@+id/recyclerViewActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recycler View"
+                app:layout_constraintBottom_toTopOf="@id/viewPagerActivity"
+                app:layout_constraintEnd_toEndOf="@id/navigationGraph"
+                app:layout_constraintStart_toStartOf="@id/navigationGraph"
+                app:layout_constraintTop_toBottomOf="@id/navigationGraph" />
 
-    <Button
-        android:id="@+id/sqliteActivity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="SQLite"
-        app:layout_constraintBottom_toTopOf="@id/roomActivity"
-        app:layout_constraintEnd_toEndOf="@id/flowsAndLiveDataActivity"
-        app:layout_constraintStart_toStartOf="@id/flowsAndLiveDataActivity"
-        app:layout_constraintTop_toBottomOf="@id/flowsAndLiveDataActivity" />
+            <Button
+                android:id="@+id/viewPagerActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="View Pager"
+                app:layout_constraintBottom_toTopOf="@id/flowsAndLiveDataActivity"
+                app:layout_constraintEnd_toEndOf="@id/recyclerViewActivity"
+                app:layout_constraintStart_toStartOf="@id/recyclerViewActivity"
+                app:layout_constraintTop_toBottomOf="@id/recyclerViewActivity" />
 
-    <Button
-        android:id="@+id/roomActivity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Room"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/sqliteActivity"
-        app:layout_constraintStart_toStartOf="@id/sqliteActivity"
-        app:layout_constraintTop_toBottomOf="@id/sqliteActivity" />
+            <Button
+                android:id="@+id/flowsAndLiveDataActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flow and Live Data"
+                app:layout_constraintBottom_toTopOf="@id/sqliteActivity"
+                app:layout_constraintEnd_toEndOf="@id/viewPagerActivity"
+                app:layout_constraintStart_toStartOf="@id/viewPagerActivity"
+                app:layout_constraintTop_toBottomOf="@id/viewPagerActivity" />
+
+            <Button
+                android:id="@+id/sqliteActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SQLite"
+                app:layout_constraintBottom_toTopOf="@id/roomActivity"
+                app:layout_constraintEnd_toEndOf="@id/flowsAndLiveDataActivity"
+                app:layout_constraintStart_toStartOf="@id/flowsAndLiveDataActivity"
+                app:layout_constraintTop_toBottomOf="@id/flowsAndLiveDataActivity" />
+
+            <Button
+                android:id="@+id/roomActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Room"
+                app:layout_constraintBottom_toTopOf="@id/workActivity"
+                app:layout_constraintEnd_toEndOf="@id/sqliteActivity"
+                app:layout_constraintStart_toStartOf="@id/sqliteActivity"
+                app:layout_constraintTop_toBottomOf="@id/sqliteActivity" />
+
+            <Button
+                android:id="@+id/workActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Work Manager"
+                app:layout_constraintBottom_toTopOf="@id/retrofitActivity"
+                app:layout_constraintEnd_toEndOf="@id/roomActivity"
+                app:layout_constraintStart_toStartOf="@id/roomActivity"
+                app:layout_constraintTop_toBottomOf="@id/roomActivity" />
+
+            <Button
+                android:id="@+id/retrofitActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Compose + Retrofit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/workActivity"
+                app:layout_constraintStart_toStartOf="@id/workActivity"
+                app:layout_constraintTop_toBottomOf="@id/workActivity" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

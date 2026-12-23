@@ -21,10 +21,12 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.androidlearning.activities.FlowAndLiveDataActivity
 import com.example.androidlearning.activities.FragmentManagerActivity
 import com.example.androidlearning.activities.NavGraphActivity
+import com.example.androidlearning.activities.PostsComposeActivity
 import com.example.androidlearning.activities.RecyclerViewActivity
 import com.example.androidlearning.activities.RoomActivity
 import com.example.androidlearning.activities.SQLiteDbActivity
 import com.example.androidlearning.activities.ViewPagerActivity
+import com.example.androidlearning.activities.WorkManagerActivity
 import com.example.androidlearning.broadcast_receiver.CustomBroadcastReceiver
 import com.example.androidlearning.broadcast_receiver.MyBroadcastReceiver
 import com.example.androidlearning.databinding.ActivityMainBinding
@@ -138,6 +140,14 @@ class MainActivity : AppCompatActivity() {
 
             roomActivity.setOnClickListener {
                 startActivity(Intent(this@MainActivity, RoomActivity::class.java))
+            }
+
+            workActivity.setOnClickListener {
+                startActivity(Intent(this@MainActivity, WorkManagerActivity::class.java))
+            }
+
+            retrofitActivity.setOnClickListener {
+                startActivity(Intent(this@MainActivity, PostsComposeActivity::class.java))
             }
         }
     }
